@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: testapp-limitrange
+  namespace: testapp
+spec:
+  limits:
+    - min:
+        cpu: "1m"
+        memory: "1Mi"
+      max:
+        cpu: "200m"
+        memory: "200Mi"
+      default:
+        cpu: "100m"
+        memory: "100Mi"
+      defaultRequest:
+        cpu: "50m"
+        memory: "50Mi"
+      type: Container

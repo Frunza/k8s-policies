@@ -1,0 +1,14 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: testapp-only-same-namespace
+  namespace: testapp
+spec:
+  podSelector:
+    matchLabels:
+      app: testapp
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - podSelector: {}
